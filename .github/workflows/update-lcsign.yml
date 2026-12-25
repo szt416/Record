@@ -28,7 +28,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - name: Regenerate source
         working-directory: LCsign
-        run: ./update.sh
+        run: bash ./update.sh
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Commit if changed
