@@ -1,0 +1,45 @@
+name: Update LCsign
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "LCsign/apps/**/config.toml"
+      - "LCsign/merge.toml"
+      - "LCsign/update.sh"
+      - "LCsign/make_proxy.py"
+      - ".github/workflows/update-lcsign.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-lcsign
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: Regenerate source
+        working-directory: LCsign
+        run: ./update.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --ignore-unmatch AltSource >/dev/null 2>&1 || true
+          git add LCsign/source.json LCsign/source-proxy.json LCsign/apps/*/apps.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore(lcsign): update app source"
+            git push
+          fi
