@@ -1,0 +1,13 @@
+# 山楂条的软件源 — altgen merge 配置
+# 把 apps/*/apps.json 合并成 source.json
+
+[source]
+name = "山楂条的源"
+subtitle = "自用 AltStore / SideStore 软件源"
+description = "精选 GitHub 开源 iOS 应用，由 AltGen 从各项目 GitHub Releases 自动生成，每 6 小时更新。"
+icon_url = "https://avatars.githubusercontent.com/u/178449231?v=4"
+website = "https://github.com/szt416/Record/tree/main/AltSource"
+tint_color = "#E5484D"
+
+[output]
+path = "source.json"
